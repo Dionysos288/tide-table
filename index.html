@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Table</title>
+<meta name="description" content="High and low water for fourteen coasts, on one page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2a3a'/%3E%3Cpath d='M4 19c4-5 8 5 12 0s8 5 12 0' fill='none' stroke='%2366e0c2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root { --ground: #08141c; --panel: #0d2230; --line: #1d3a4b; --ink: #e8f3f6; --ink-2: #9cb6c1; --sea: #66e0c2; --sand: #f2b880; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { min-height: 92vh; display: grid; align-content: center; gap: 20px; }
+  h1 { font-size: clamp(48px, 9vw, 112px); line-height: .95; margin: 0; letter-spacing: -.03em; }
+  h1 span { color: var(--sea); }
+  h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 20px; letter-spacing: -.02em; }
+  p.lead { max-width: 34em; font-size: 20px; color: var(--ink-2); margin: 0; }
+  .wave { height: 120px; width: 100%; }
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 12px; font-size: 18px; }
+  .row { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; color: var(--ink-2); padding: 6px 0; border-top: 1px solid var(--line); }
+  .row b { color: var(--ink); font-weight: 500; }
+  .hi b { color: var(--sea); } .lo b { color: var(--sand); }
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: s; }
+  ol.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px 24px 72px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 24px; top: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--sea); color: var(--ground); display: grid; place-items: center; font-weight: 600; }
+  details { border-top: 1px solid var(--line); padding: 18px 0; }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { color: var(--ink-2); margin: 10px 0 0; max-width: 40em; }
+  .moon { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .moon div { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at var(--x) 50%, var(--ink) 45%, #1a3445 46%); }
+  footer { padding: 64px 0 96px; color: var(--ink-2); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tide <span>Table</span></h1>
+    <p class="lead">High and low water for fourteen coasts, on one page. Check before you swim, fish or walk the sand bar home.</p>
+    <svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 10 240 130 360 70 S600 10 720 70 S960 130 1000 70" fill="none" stroke="#66e0c2" stroke-width="3"/><path d="M0 90 C120 40 240 140 360 90 S600 40 720 90 S960 140 1000 90" fill="none" stroke="#1d3a4b" stroke-width="2"/></svg>
+  </header>
+
+  <section>
+    <h2>Today on the coast</h2>
+    <div class="grid" id="coasts"></div>
+  </section>
+
+  <section>
+    <h2>The moon this week</h2>
+    <p class="lead" style="margin-bottom:28px">Spring tides follow the full and new moon: the highest highs and the lowest lows.</p>
+    <div class="moon"><div style="--x:90%"></div><div style="--x:75%"></div><div style="--x:60%"></div><div style="--x:50%"></div><div style="--x:40%"></div><div style="--x:25%"></div><div style="--x:10%"></div></div>
+  </section>
+
+  <section>
+    <h2>How to read a tide</h2>
+    <ol class="steps">
+      <li><b>Find your coast.</b> Each card shows the next two high waters and two low waters, in local time.</li>
+      <li><b>Look at the gap.</b> About six hours and twelve minutes pass between a high and the next low.</li>
+      <li><b>Mind the range.</b> A big difference between high and low means fast water at the turn.</li>
+      <li><b>Leave room.</b> Be off a sand bar an hour before high water, not at it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Where do the times come from?</summary><p>They are made up for this page. A real version would read a harmonic tide model for each port.</p></details>
+    <details><summary>Why fourteen coasts?</summary><p>One for each city in a day of building. Add yours by changing one list.</p></details>
+    <details><summary>Does it work offline?</summary><p>It is one HTML file. Save it and it works on a boat.</p></details>
+    <details><summary>Can I trust it for navigation?</summary><p>No. Use official charts and tables for anything that matters.</p></details>
+  </section>
+
+  <footer>Tide Table · a one-file page · made for a test run</footer>
+</main>
+<script>
+  const coasts = ['Seoul · Incheon','Peshawar · Karachi','Nouakchott','London · Tower Pier','Manta','San Salvador · La Libertad','Rosario · Mar del Plata','Santiago · Valparaíso','Toronto · Lake shore','New York · Battery','Austin · Port Aransas','Mexico City · Acapulco','San Francisco · Golden Gate','Lisbon · Cascais'];
+  const pad = (n) => String(n).padStart(2, '0');
+  const t = (m) => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+  document.getElementById('coasts').innerHTML = coasts.map((c, i) => {
+    const h = (i * 97 + 180) % 720, r = (1 + (i * 37 % 40) / 10).toFixed(1);
+    return `<div class="card"><h3>${c}</h3>
+      <div class="row hi"><span>High</span><b>${t(h)} · ${r} m</b></div>
+      <div class="row lo"><span>Low</span><b>${t(h + 372)} · 0.${i % 9} m</b></div>
+      <div class="row hi"><span>High</span><b>${t(h + 745)} · ${r} m</b></div>
+      <div class="row lo"><span>Low</span><b>${t(h + 1117)} · 0.${(i + 3) % 9} m</b></div></div>`;
+  }).join('');
+</script>
+</body>
+</html>
